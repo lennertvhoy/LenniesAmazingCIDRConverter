@@ -13,7 +13,7 @@ Bedoeld om je eigen werk na te kijken: probeer eerst zelf.
 Vereist PowerShell 7 (`pwsh`). Getest met PowerShell 7 op Linux; Windows PowerShell 5.1
 is niet getest.
 
-```
+```bash
 pwsh ./labs/Lab-Subnetten.ps1
 ```
 
@@ -34,7 +34,42 @@ Via het menu (optie 8) of rechtstreeks met parameters:
 - Lange tabellen worden ingekort; met `-Full` zie je alle rijen.
 - Een adres dat geen netwerkadres is (`192.168.10.77/24`) wordt gecorrigeerd, met een melding.
 
-## Andere opties
+### Voorbeelduitvoer
+
+```bash
+pwsh -NoProfile -File ./labs/Lab-Subnetten.ps1 -Network 192.168.10.0/24 -Subnets 5 -NoPause
+```
+
+```text
+   EIGEN OPDRACHT   GELIJK VERDELEN
+  Verdeel 192.168.10.0/24 in 5 subnetten.
+  ----------------------------------------------------------------------------
+...
+   STAP 3   Wat wordt je CIDR?
+     nieuw prefix = oud prefix + geleende bits = 24 + 3 = /27
+     CIDR van de subnetten ................... /27
+
+   STAP 4   Nieuw subnetmask in decimalen
+     /27: 27 enen en 5 nullen
+     binair:   11111111.11111111.11111111.11100000
+     decimaal: 255.255.255.224
+...
+  Alle blokken in deze range
+  --------------------------------------------------------------------------------------
+  nr     netwerk/CIDR        bruikbaar bereik                   broadcast        hosts
+  --------------------------------------------------------------------------------------
+  > 1    192.168.10.0/27     192.168.10.1 - 192.168.10.30       192.168.10.31    30
+  > 2    192.168.10.32/27    192.168.10.33 - 192.168.10.62      192.168.10.63    30
+  > 3    192.168.10.64/27    192.168.10.65 - 192.168.10.94      192.168.10.95    30
+  > 4    192.168.10.96/27    192.168.10.97 - 192.168.10.126     192.168.10.127   30
+  > 5    192.168.10.128/27   192.168.10.129 - 192.168.10.158    192.168.10.159   30
+  6      192.168.10.160/27   192.168.10.161 - 192.168.10.190    192.168.10.191   30
+  7      192.168.10.192/27   192.168.10.193 - 192.168.10.222    192.168.10.223   30
+  8      192.168.10.224/27   192.168.10.225 - 192.168.10.254    192.168.10.255   30
+  --------------------------------------------------------------------------------------
+```
+
+## Opties
 
 | Commando | Wat het doet |
 |---|---|
@@ -48,7 +83,21 @@ Via het menu (optie 8) of rechtstreeks met parameters:
 Zonder terminal-invoer (pipe of omleiding) slaat het script het menu over en toont het
 de volledige antwoordsleutel.
 
-## Over de ProjectState-bestanden
+## Zelftest
 
-`AGENTS.md`, `PROJECT.md`, `STATE.yaml`, `evidence/` en `scripts/projectstate_*.py` zijn
-coördinatiebestanden van de ProjectState-werkwijze. Het script zelf heeft ze niet nodig.
+Controleer de rekenkern tegen alle 12 lab-oefeningen:
+
+```bash
+pwsh -NoProfile -File ./labs/Lab-Subnetten.ps1 -Check
+```
+
+Verwachte uitkomst: `12/12 oefeningen kloppen.` (exitcode `0`).
+
+## Licentie
+
+Uitgebracht onder de MIT-licentie — zie [LICENSE](LICENSE).
+
+## Links
+
+- [lennertvhoy.github.io](https://lennertvhoy.github.io/)
+- [Lenny Guides](https://lennertvhoy.github.io/Lenny_Guides/)
