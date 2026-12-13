@@ -97,7 +97,9 @@ Verwachte uitkomst: `12/12 oefeningen kloppen.` (exitcode `0`).
 
 Uitgebracht onder de MIT-licentie — zie [LICENSE](LICENSE).
 
-## Links
+## Kennisbank & vervolg
 
-- [lennertvhoy.github.io](https://lennertvhoy.github.io/)
-- [Lenny Guides](https://lennertvhoy.github.io/Lenny_Guides/)
+Onderdeel van de [Open Engineering Workshop](https://lennertvhoy.github.io/) — een open verzameling praktijktools, veldgidsen en interactieve labs:
+
+- [Bouwtijdlijn 2022–2026 (Lenny Guides)](https://lennertvhoy.github.io/Lenny_Guides/interactive/timeline/) — van dit subnet-labscript uit 2023 tot de rest van de Linux-, AI- en onderwijswerkplaats
+- [Lenny Guides — Praktijkhandboek](https://lennertvhoy.github.io/Lenny_Guides/) — handleidingen rond netwerken, Linux en AI-workflows
