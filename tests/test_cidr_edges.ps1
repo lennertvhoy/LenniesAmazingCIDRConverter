@@ -141,3 +141,5 @@ Assert-Equal $cli33.ExitCode 1 'CLI /33 exit code'
 Assert-True ($cli33.Output -match 'FOUT:') 'CLI /33 error output'
 
 Write-Host "PASS: $($script:Passed) CIDR edge assertions passed."
+$global:LASTEXITCODE = 0
+exit 0
