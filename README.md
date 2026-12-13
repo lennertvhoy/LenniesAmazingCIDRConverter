@@ -1,40 +1,46 @@
 # Lennie's Amazing CIDR Converter
 
-Een PowerShell-script dat **subnetten stap voor stap uitrekent**, zoals je het op papier
-zou doen: hoeveel bits leen je, wat wordt je CIDR en subnetmask, wat is de blokgrootte,
-en welke subnetten krijg je (met bruikbaar bereik en broadcast). Geschreven voor het
-labo "Subnetten", maar je kan er ook **je eigen opgaven** mee laten uitwerken.
+> **Language note:** The PowerShell CLI prompts and built-in classroom exercises (`A1-D4`) are written in Dutch for Belgian IT networking classes.
 
-Het script rekent alles zelf uit (geen hardcoded antwoorden) en bevat een zelftest.
-Bedoeld om je eigen werk na te kijken: probeer eerst zelf.
+A PowerShell 7 script that solves **IPv4 subnetting problems step by step**, matching how students work them out on paper: how many bits to borrow, the new CIDR prefix and decimal subnet mask, the block size, and each resulting subnet's network address, usable host range, and broadcast address.
 
-## Starten
+The script covers three core subnetting methods:
 
-Vereist PowerShell 7 (`pwsh`). Getest met PowerShell 7 op Linux; Windows PowerShell 5.1
-is niet getest.
+- **Equal-split subnetting:** divide a network into `N` equal subnets (`-Subnets`).
+- **Host-based subnetting:** size subnets to hold at least `N` usable hosts each (`-Hosts`).
+- **VLSM (Variable Length Subnet Masking):** allocate subnets in descending order for a custom list of host counts (`-Vlsm`).
+
+Every answer is calculated live by the script (no hardcoded answer tables) and verified by a built-in self-test. It is meant for students to check their own paper calculations after trying first.
+
+## Requirements and Quick Start
+
+Requires **PowerShell 7 (`pwsh`)**. Tested on Linux with PowerShell 7; Windows PowerShell 5.1 is untested.
+
+Start the interactive menu (choose option **8** to enter your own problem):
 
 ```bash
 pwsh ./labs/Lab-Subnetten.ps1
 ```
 
-Je krijgt een menu. Kies **8** om zelf een opgave in te typen.
+Or solve your own problem directly from the command line:
 
-## Je eigen opdracht ingeven
+| Method | Example command |
+| --- | --- |
+| Equal split into `N` subnets | `pwsh ./labs/Lab-Subnetten.ps1 -Network 192.168.10.0/24 -Subnets 5` |
+| Host-based (`N` hosts per subnet) | `pwsh ./labs/Lab-Subnetten.ps1 -Network 172.16.0.0/16 -Hosts 500` |
+| VLSM (host counts per subnet) | `pwsh ./labs/Lab-Subnetten.ps1 -Network 10.1.0.0/24 -Vlsm 100,50,30,10,10` |
 
-Via het menu (optie 8) of rechtstreeks met parameters:
+Helpful flags:
 
-| Soort | Voorbeeld |
-|---|---|
-| Gelijk verdelen: in N subnetten | `pwsh ./labs/Lab-Subnetten.ps1 -Network 192.168.10.0/24 -Subnets 5` |
-| Host based: N hosts per subnet | `pwsh ./labs/Lab-Subnetten.ps1 -Network 172.16.0.0/16 -Hosts 500` |
-| VLSM: lijst van hosts per subnet | `pwsh ./labs/Lab-Subnetten.ps1 -Network 10.1.0.0/24 -Vlsm 100,50,30,10,10` |
+- `-Network` accepts either CIDR (`192.168.10.0/24`) or dotted-decimal mask syntax (`"192.168.10.0 255.255.255.0"`). Non-network host addresses (such as `192.168.10.77/24`) are automatically normalized to their network boundary with a warning.
+- `-Show 1,2,9` chooses which subnet rows appear in the worksheet summary (defaults to first, second, and last).
+- `-Full` prints all rows when long tables would otherwise be abbreviated.
+- `-Exercise A2` runs a specific built-in lab exercise (`A1-A6` equal-split, `B1-B4` host-based, `C1-C2` VLSM, `D1-D4` review scenarios). Add `-Step` to pause after each step.
+- `-Theory` prints the 6-step method, powers-of-two table, and subnet mask reference.
+- `-All -NoPause` prints the complete answer key without pauses (also triggered automatically when stdin is redirected or piped).
+- `-SaveTo output.txt` writes the worked solution to a text file as well as the terminal.
 
-- Het netwerk mag ook met masker: `-Network "192.168.10.0 255.255.255.0"`.
-- `-Show 1,2,9` kiest welke subnetnummers in het invulblad komen (anders eerste, tweede en laatste).
-- Lange tabellen worden ingekort; met `-Full` zie je alle rijen.
-- Een adres dat geen netwerkadres is (`192.168.10.77/24`) wordt gecorrigeerd, met een melding.
-
-### Voorbeelduitvoer
+## Sample Output
 
 ```bash
 pwsh -NoProfile -File ./labs/Lab-Subnetten.ps1 -Network 192.168.10.0/24 -Subnets 5 -NoPause
@@ -69,37 +75,23 @@ pwsh -NoProfile -File ./labs/Lab-Subnetten.ps1 -Network 192.168.10.0/24 -Subnets
   --------------------------------------------------------------------------------------
 ```
 
-## Opties
+## Verification and Tests
 
-| Commando | Wat het doet |
-|---|---|
-| `-Exercise A2` | Een oefening van het lab (A1-A6, B1-B4, C1-C2, D1-D4) |
-| `-Exercise A1 -Step` | Pauzeert na elke stap |
-| `-Theory` | De methode in 6 stappen, machtentabel en maskertabel |
-| `-All -NoPause` | Alles na elkaar (antwoordsleutel), zonder pauzes |
-| `-SaveTo bestand.txt` | Bewaart de uitwerking ook als tekstbestand |
-| `-Check` | Zelftest: rekenkern tegen de antwoorden van het lab, exitcode 0 = alles klopt |
-
-Zonder terminal-invoer (pipe of omleiding) slaat het script het menu over en toont het
-de volledige antwoordsleutel.
-
-## Zelftest
-
-Controleer de rekenkern tegen alle 12 lab-oefeningen:
+Run the built-in self-test against the 12 core calculation exercises (`A1-A6`, `B1-B4`, `C1-C2`):
 
 ```bash
 pwsh -NoProfile -File ./labs/Lab-Subnetten.ps1 -Check
 ```
 
-Verwachte uitkomst: `12/12 oefeningen kloppen.` (exitcode `0`).
+Expected output: `12/12 oefeningen kloppen.` with exit code `0`.
 
-## Licentie
+Run the edge-case test suite (checks `/0`, `/24`, `/31` RFC 3021 point-to-point links, `/32` host routes, non-aligned input normalization, and invalid subdivision rejection):
 
-Uitgebracht onder de MIT-licentie — zie [LICENSE](LICENSE).
+```bash
+pwsh -NoProfile -File ./tests/test_cidr_edges.ps1
+```
 
-## Kennisbank & vervolg
+## Related Teaching Material and License
 
-Onderdeel van de [Open Engineering Workshop](https://lennertvhoy.github.io/) — een open verzameling praktijktools, veldgidsen en interactieve labs:
-
-- [Bouwtijdlijn 2022–2026 (Lenny Guides)](https://lennertvhoy.github.io/Lenny_Guides/interactive/timeline/) — van dit subnet-labscript uit 2023 tot de rest van de Linux-, AI- en onderwijswerkplaats
-- [Lenny Guides — Praktijkhandboek](https://lennertvhoy.github.io/Lenny_Guides/) — handleidingen rond netwerken, Linux en AI-workflows
+- **[Hands-On Labs and Checklists in Lenny Guides](https://lennertvhoy.github.io/Lenny_Guides/teaching/hands-on-labs-and-checklists/)**: companion networking and Linux teaching checklists.
+- **License:** MIT. See [LICENSE](LICENSE).
