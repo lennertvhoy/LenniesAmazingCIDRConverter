@@ -14,11 +14,13 @@ Every answer is calculated live by the script (no hardcoded answer tables) and v
 
 ## Requirements and Quick Start
 
-Requires **PowerShell 7 (`pwsh`)**. Tested on Linux with PowerShell 7; Windows PowerShell 5.1 is untested.
+Requires **PowerShell 7 (`pwsh`)** on Windows, Linux, or macOS. Tested on Linux with PowerShell 7; legacy Windows PowerShell 5.1 is untested.
 
-Start the interactive menu (choose option **8** to enter your own problem):
+Clone the repository and start the interactive menu (choose option **8 (Eigen opdracht / custom problem)** to enter your own values):
 
 ```bash
+git clone https://github.com/lennertvhoy/LenniesAmazingCIDRConverter.git
+cd LenniesAmazingCIDRConverter
 pwsh ./labs/Lab-Subnetten.ps1
 ```
 
